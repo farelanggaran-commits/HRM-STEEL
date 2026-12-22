@@ -829,8 +829,8 @@ export const HEAT_TRANSFER_EQUATIONS: HeatTransferEquation[] = [
 
 export const STUDENT_IDENTITY = {
   namaLengkap: 'Farel Anggara',
-  nim: '20250130174',
-  programStudi: 'Program Studi Teknik Mesin',
+  nim: '',
+  programStudi: 'S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta',
   kelas: 'AC',
   mataKuliah: 'MKWU Dasar-Dasar AI',
   judulProyek: 'Digital Twin Pabrik Hot Rolling Mill Baja "HRM-STEEL" (300.000 Ton/Tahun)',

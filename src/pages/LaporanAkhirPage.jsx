@@ -49,7 +49,9 @@ export default function LaporanAkhirPage({ params, metrics }) {
 
             <div className="rounded-[4px] border border-white/[0.1] bg-[#0B0F19]/65 px-3 py-2 text-[11px] print:border-[#D1D5DB] print:bg-[#F4F5F7]">
               <div className="font-semibold text-[#F8FAFC] print:text-[#111827]">{STUDENT_IDENTITY.namaLengkap}</div>
-              <div className="num text-[#94A3B8] print:text-[#4B5563]">NIM: {STUDENT_IDENTITY.nim} · Kelas {STUDENT_IDENTITY.kelas}</div>
+              <div className="num text-[#94A3B8] print:text-[#4B5563]">
+                {STUDENT_IDENTITY.nim ? `NIM: ${STUDENT_IDENTITY.nim} · ` : ''}Kelas {STUDENT_IDENTITY.kelas}
+              </div>
               <div className="text-[#94A3B8] print:text-[#4B5563]">{STUDENT_IDENTITY.programStudi}</div>
             </div>
           </div>
