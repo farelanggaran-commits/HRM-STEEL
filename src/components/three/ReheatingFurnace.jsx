@@ -85,8 +85,8 @@ function FurnaceCutawayInterior({ glow, suhu }) {
       billetList.push({
         x,
         color: `#${col.getHexString()}`,
-        emissive: h.intensity > 0 ? '#FF7A24' : '#000000',
-        emissiveIntensity: h.intensity > 0 ? Math.max(0.65, h.intensity * 1.45) : 0,
+        emissive: h.intensity > 0 ? '#FF6A1A' : '#000000',
+        emissiveIntensity: h.intensity > 0 ? Math.max(0.55, h.intensity * 1.05) : 0,
         hot: h.intensity > 0,
       });
     }
@@ -113,7 +113,7 @@ function FurnaceCutawayInterior({ glow, suhu }) {
       const localPulse = breath * (0.98 + 0.04 * Math.sin(t * 1.85 + i * 0.9));
       const mat = burnerMatRefs.current[i];
       if (mat) {
-        mat.emissiveIntensity = baseGlow * zoneMult * localPulse * 1.65;
+        mat.emissiveIntensity = baseGlow * zoneMult * localPulse * 1.15;
       }
       const mesh = burnerFlameRefs.current[i];
       if (mesh) {
@@ -243,9 +243,9 @@ function FurnaceCutawayInterior({ glow, suhu }) {
                 ref={(el) => {
                   burnerMatRefs.current[i] = el;
                 }}
-                color="#FFC478"
-                emissive="#FF8433"
-                emissiveIntensity={zoneIntensity * 1.65}
+                color="#FDBA74"
+                emissive="#FF6E24"
+                emissiveIntensity={zoneIntensity * 1.15}
                 transparent
                 opacity={0.82}
                 depthWrite={false}
@@ -343,7 +343,7 @@ function ReheatingFurnace({ suhu = 1200, cutaway = false }) {
   const castTex = useMemo(() => getCastIronTextures(2, 2), []);
   const stackPaintTex = useMemo(() => getIndustrialPaintTextures(2, 3), []);
   const exitHaloMat = useMemo(
-    () => createSelectiveGlowMaterial({ color: '#FF6A1A', intensity: 0.26 }),
+    () => createSelectiveGlowMaterial({ color: '#F96316', intensity: 0.16 }),
     [],
   );
 
@@ -360,18 +360,18 @@ function ReheatingFurnace({ suhu = 1200, cutaway = false }) {
     const doorWave = 1 + 0.065 * Math.sin(t * 1.45 + 0.5) + 0.025 * Math.cos(t * 2.6);
 
     if (windowMatRef.current) {
-      windowMatRef.current.emissiveIntensity = baseGlow * 0.95 * thermalWave;
+      windowMatRef.current.emissiveIntensity = baseGlow * 0.68 * thermalWave;
     }
     if (entryDoorMatRef.current) {
-      entryDoorMatRef.current.emissiveIntensity = baseGlow * 0.42 * thermalWave;
+      entryDoorMatRef.current.emissiveIntensity = baseGlow * 0.34 * thermalWave;
     }
     if (exitDoorMatRef.current) {
-      exitDoorMatRef.current.emissiveIntensity = baseGlow * 0.92 * doorWave;
+      exitDoorMatRef.current.emissiveIntensity = baseGlow * 0.70 * doorWave;
     }
     if (furnaceLightRef.current) {
-      furnaceLightRef.current.intensity = baseGlow * (cutawayRef.current ? 2.4 : 1.9) * doorWave;
+      furnaceLightRef.current.intensity = baseGlow * (cutawayRef.current ? 1.65 : 1.35) * doorWave;
     }
-    exitHaloMat.uniforms.uIntensity.value = Math.min(0.28, 0.12 * baseGlow * doorWave);
+    exitHaloMat.uniforms.uIntensity.value = Math.min(0.18, 0.08 * baseGlow * doorWave);
   });
 
   // Hanya aktifkan clippingPlanes saat cutaway ON agar nol kompilasi shader CLIP1 saat render awalan
@@ -643,8 +643,8 @@ function ReheatingFurnace({ suhu = 1200, cutaway = false }) {
               <meshStandardMaterial
                 ref={windowMatRef}
                 color="#FB923C"
-                emissive="#FF6418"
-                emissiveIntensity={glow * 0.95}
+                emissive="#FF5E14"
+                emissiveIntensity={glow * 0.68}
                 toneMapped={false}
                 clippingPlanes={cutPlanes}
               />
@@ -684,9 +684,9 @@ function ReheatingFurnace({ suhu = 1200, cutaway = false }) {
               <boxGeometry args={[0.08, 0.62, 1.38]} />
               <meshStandardMaterial
                 ref={isExit ? exitDoorMatRef : entryDoorMatRef}
-                color="#FF9A4A"
-                emissive={isExit ? '#FF5E14' : '#FF5A00'}
-                emissiveIntensity={glow * (isExit ? 0.92 : 0.42)}
+                color="#FB923C"
+                emissive={isExit ? '#FF5A14' : '#EA580C'}
+                emissiveIntensity={glow * (isExit ? 0.70 : 0.34)}
                 toneMapped={!isExit}
               />
             </mesh>
@@ -1125,7 +1125,7 @@ function ReheatingFurnace({ suhu = 1200, cutaway = false }) {
         ref={furnaceLightRef}
         position={cutaway ? [CX + 1.4, 2.0, 0.4] : [X1 + 0.45, LINE_Y + 0.25, 0.35]}
         color="#FF6214"
-        intensity={glow * (cutaway ? 2.4 : 1.9)}
+        intensity={glow * (cutaway ? 1.65 : 1.35)}
         distance={cutaway ? 10 : 7.2}
         decay={2}
       />

@@ -26,9 +26,9 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
  * - Otomatis terlepas pada viewport mobile (< 768px) atau mode Termal IR agar FPS stabil & warna termal murni.
  */
 export default function SelectiveBloomEffect({
-  strength = 0.34,
-  radius = 0.38,
-  threshold = 1.45,
+  strength = 0.18,
+  radius = 0.32,
+  threshold = 1.75,
 }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);

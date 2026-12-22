@@ -12,11 +12,11 @@ const GAMMA = 0.65;
 
 export const IRONBOW_STOPS = [
   [0.0, '#141E66'], // 30 °C — biru tua dingin
-  [0.26, '#8B22D6'], // ~185 °C — ungu FLIR (Cooling Bed)
-  [0.52, '#DC2626'], // ~480 °C — merah terang
-  [0.78, '#EA580C'], // ~860 °C — merah-oranye (Finishing Mill)
-  [0.91, '#F59E0B'], // ~1.080 °C — oranye emas (Roughing / Descaler)
-  [1.0, '#FEF9C3'], // 1.250 °C — kuning-putih menyala (Furnace puncak)
+  [0.26, '#7E22CE'], // ~185 °C — ungu FLIR (Cooling Bed)
+  [0.50, '#DC2626'], // ~480 °C — merah dalam
+  [0.76, '#EA580C'], // ~860 °C — merah-oranye (Finishing Mill)
+  [0.90, '#F59E0B'], // ~1.080 °C — oranye emas (Roughing / Descaler)
+  [1.0, '#FDE047'], // 1.250 °C — kuning emas cerah tanpa silau putih (Furnace puncak)
 ];
 
 export const IRONBOW_CSS_GRADIENT = `linear-gradient(90deg, ${IRONBOW_STOPS.map(

@@ -156,10 +156,10 @@ function MovingBillets({ kecepatan = 12, suhu = 1200, kapasitas = 40, paused = f
   // Halo pijar selektif ringan + pantulan cahaya hangat pada lantai beton gelap (tanpa post-processing berat)
   const haloMaterials = useMemo(
     () => ({
-      furnaceExit: createSelectiveGlowMaterial({ color: '#FF6A1A', intensity: 0.30 }),
-      roughing: createSelectiveGlowMaterial({ color: '#FF6016', intensity: 0.26 }),
-      finishing: createSelectiveGlowMaterial({ color: '#FF5A1F', intensity: 0.20 }),
-      floorBounce: createSelectiveGlowMaterial({ color: '#FF5A1F', intensity: 0.32 }),
+      furnaceExit: createSelectiveGlowMaterial({ color: '#F96316', intensity: 0.16 }),
+      roughing: createSelectiveGlowMaterial({ color: '#EA580C', intensity: 0.14 }),
+      finishing: createSelectiveGlowMaterial({ color: '#EA580C', intensity: 0.11 }),
+      floorBounce: createSelectiveGlowMaterial({ color: '#EA580C', intensity: 0.20 }),
     }),
     [],
   );
@@ -219,7 +219,7 @@ function MovingBillets({ kecepatan = 12, suhu = 1200, kapasitas = 40, paused = f
     prof[10][1] = 620 + (Tf - 1200) * 0.25;
     prof[11][1] = 540 + (Tf - 1200) * 0.2;
 
-    const glowBoost = 0.94 + ((Tf - 1100) / 150) * 0.26;
+    const glowBoost = 0.88 + ((Tf - 1100) / 150) * 0.22;
     const tSim = simState.simTime;
 
     // 1. Update uniform GLSL 18 segmen batang pijar menerus (nol alokasi objek)
@@ -233,12 +233,12 @@ function MovingBillets({ kecepatan = 12, suhu = 1200, kapasitas = 40, paused = f
       u.uGlowBoost.value = glowBoost * shimmer;
     }
 
-    // Update intensitas halo selektif & pantulan hangat lantai (diselaraskan dengan Selective Bloom agar tidak klip putih)
+    // Update intensitas halo selektif & pantulan hangat lantai (halus tanpa silau berlebih)
     const haloBreath = 0.94 + 0.06 * Math.sin(tSim * 1.4);
-    haloMaterials.furnaceExit.uniforms.uIntensity.value = 0.22 * glowBoost * haloBreath;
-    haloMaterials.roughing.uniforms.uIntensity.value = 0.21 * glowBoost * haloBreath;
-    haloMaterials.finishing.uniforms.uIntensity.value = 0.17 * glowBoost * haloBreath;
-    haloMaterials.floorBounce.uniforms.uIntensity.value = 0.28 * glowBoost * haloBreath;
+    haloMaterials.furnaceExit.uniforms.uIntensity.value = 0.14 * glowBoost * haloBreath;
+    haloMaterials.roughing.uniforms.uIntensity.value = 0.13 * glowBoost * haloBreath;
+    haloMaterials.finishing.uniforms.uIntensity.value = 0.10 * glowBoost * haloBreath;
+    haloMaterials.floorBounce.uniforms.uIntensity.value = 0.18 * glowBoost * haloBreath;
 
     // 2. Update billet dingin bergerak masuk furnace (Billet Yard -> Furnace)
     for (let i = 0; i < coldCount; i++) {
@@ -282,7 +282,7 @@ function MovingBillets({ kecepatan = 12, suhu = 1200, kapasitas = 40, paused = f
       u.uTemp.value = T + 14;
       u.uFlowOffset.value = flowPhaseRef.current;
       u.uScaleAmount.value = piecewise(nextX, SCALE_PTS) * 0.85;
-      u.uGlowBoost.value = glowBoost * 1.04;
+      u.uGlowBoost.value = glowBoost * 1.02;
     }
 
     simState.descalerActive = maxDescalerProximity;

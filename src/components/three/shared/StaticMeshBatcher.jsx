@@ -10,13 +10,13 @@ const BATCH_WHITE_COLOR = new THREE.Color('#FFFFFF');
  * ke sangat sedikit InstancedMesh ber-warna per-instance tanpa menghilangkan perbedaan visual logam vs cat vs beton.
  */
 const PBR_TIERS = [
-  { id: 'T0', metalness: 0.86, roughness: 0.28, envMapIntensity: 1.38 }, // Brushed / Machined Steel (anti-silau)
-  { id: 'T1', metalness: 0.56, roughness: 0.46, envMapIntensity: 1.02 }, // Cast / Structural Steel
+  { id: 'T0', metalness: 0.76, roughness: 0.38, envMapIntensity: 0.65 }, // Brushed / Machined Steel (anti-silau seimbang)
+  { id: 'T1', metalness: 0.52, roughness: 0.50, envMapIntensity: 0.52 }, // Cast / Structural Steel
   { id: 'T1M', metalness: 0.46, roughness: 0.60, envMapIntensity: 0.32 }, // Low-Glare Gunmetal / Transfer Rail & Catwalk Steel
-  { id: 'T2', metalness: 0.34, roughness: 0.40, envMapIntensity: 1.02 }, // Glossy / Enamel Accent Paint
-  { id: 'T3', metalness: 0.20, roughness: 0.56, envMapIntensity: 0.82 }, // Semi-Matte Industrial Paint
+  { id: 'T2', metalness: 0.28, roughness: 0.48, envMapIntensity: 0.50 }, // Glossy / Enamel Accent Paint
+  { id: 'T3', metalness: 0.18, roughness: 0.62, envMapIntensity: 0.42 }, // Semi-Matte Industrial Paint
   { id: 'T4', metalness: 0.14, roughness: 0.88, envMapIntensity: 0.20 }, // Dark Matte Industrial Slate / Cladding
-  { id: 'T5', metalness: 0.03, roughness: 0.92, envMapIntensity: 0.26 }, // Matte Non-Metal / Concrete / Refractory
+  { id: 'T5', metalness: 0.03, roughness: 0.92, envMapIntensity: 0.22 }, // Matte Non-Metal / Concrete / Refractory
 ];
 
 function pickPbrTier(mat) {

@@ -282,7 +282,7 @@ const BilletYardGantryCrane = memo(function BilletYardGantryCrane({ billetGeo })
       trolleyRef.current.position.z = Math.sin(t * 0.36) * 2.75;
     }
     if (beaconMatRef.current) {
-      beaconMatRef.current.emissiveIntensity = 1.35 + 1.85 * (0.5 + 0.5 * Math.sin(t * 4.2));
+      beaconMatRef.current.emissiveIntensity = 1.1 + 0.9 * (0.5 + 0.5 * Math.sin(t * 4.2));
     }
   });
 
@@ -512,7 +512,7 @@ const BilletYardGantryCrane = memo(function BilletYardGantryCrane({ billetGeo })
                 ref={beaconMatRef}
                 color="#FBBF24"
                 emissive="#F59E0B"
-                emissiveIntensity={2.3}
+                emissiveIntensity={1.65}
                 roughness={0.25}
                 metalness={0.15}
                 toneMapped={false}

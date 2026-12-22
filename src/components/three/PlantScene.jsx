@@ -134,7 +134,7 @@ const ContactAOLayer = memo(function ContactAOLayer({ isMacro, cutaway }) {
         <meshBasicMaterial
           map={rectTex}
           transparent
-          opacity={0.62}
+          opacity={0.68}
           depthWrite={false}
           polygonOffset
           polygonOffsetFactor={-1}
@@ -145,7 +145,7 @@ const ContactAOLayer = memo(function ContactAOLayer({ isMacro, cutaway }) {
         <meshBasicMaterial
           map={radialTex}
           transparent
-          opacity={0.68}
+          opacity={0.74}
           depthWrite={false}
           polygonOffset
           polygonOffsetFactor={-1}
@@ -235,7 +235,7 @@ const FloorAndPlinth = memo(function FloorAndPlinth({ variant }) {
           bumpScale={0.01}
           metalness={0.04}
           roughness={1.0}
-          envMapIntensity={0.32}
+          envMapIntensity={0.20}
           polygonOffset
           polygonOffsetFactor={-1}
         />
@@ -272,8 +272,8 @@ function KeyDirectionalLight({ isMobile = false }) {
       <directionalLight
         ref={lightRef}
         position={[28, 38, 26]}
-        intensity={2.35}
-        color="#FFE8CC"
+        intensity={1.65}
+        color="#FFEBD6"
         castShadow
         shadow-mapSize={isMobile ? [1024, 1024] : [2048, 2048]}
         shadow-camera-left={-41}
@@ -334,25 +334,25 @@ const ZoneClickTargets = memo(function ZoneClickTargets({ onSelectStation }) {
  * Di-bake sinkron di useLayoutEffect SEBELUM Frame 1 agar shader PBR tidak dikompilasi ganda
  * (tanpa envmap lalu dengan envmap), dan dibersihkan penuh saat unmount.
  */
-function StudioPMREMEnvironment({ intensity = 0.65 }) {
+function StudioPMREMEnvironment({ intensity = 0.48 }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
 
   useLayoutEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const roomEnv = new RoomEnvironment();
-    // Tuning RoomEnvironment ke dark industrial studio agar baja memantulkan highlight tajam tanpa wash-out
+    // Tuning RoomEnvironment ke dark industrial studio agar baja memantulkan highlight tajam tanpa silau/wash-out
     roomEnv.traverse((obj) => {
       if (obj.isMesh && obj.material) {
         const m = obj.material;
         if (m.isMeshStandardMaterial && m.color) {
-          m.color.set('#111827');
+          m.color.set('#0D1320');
         } else if (m.isMeshBasicMaterial && m.color) {
-          m.color.multiplyScalar(0.68);
+          m.color.multiplyScalar(0.52);
         }
       }
       if (obj.isLight) {
-        obj.intensity *= 0.62;
+        obj.intensity *= 0.48;
       }
     });
     const rt = pmrem.fromScene(roomEnv, 0.04);
@@ -724,7 +724,7 @@ function PlantSceneBase({
         antialias: true,
         powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.06,
+        toneMappingExposure: 0.86,
         localClippingEnabled: true,
       }}
       style={{ background: bg }}
@@ -732,16 +732,16 @@ function PlantSceneBase({
       <color attach="background" args={[bg]} />
       <fog attach="fog" args={[bg, 90, 215]} />
 
-      {/* IBL Prosedural Dark RoomEnvironment + PMREMGenerator (refleksi logam realistis & 100% offline) */}
-      <StudioPMREMEnvironment intensity={0.72} />
+      {/* IBL Prosedural Dark RoomEnvironment + PMREMGenerator (refleksi logam seimbang, bebas silau) */}
+      <StudioPMREMEnvironment intensity={0.48} />
       <AnisotropyController isMobile={isMobile} />
 
-      {/* 3-Point Dark Industrial Studio Lighting: Warm Key + Cool Blue Fill + Sharp Back-Top Rim */}
-      <ambientLight intensity={0.20} color="#CBD5E1" />
-      <hemisphereLight args={['#94A3B8', '#0B0F19', 0.44]} />
+      {/* 3-Point Dark Industrial Studio Lighting seimbang: Warm Key + Cool Blue Fill + Controlled Rim */}
+      <ambientLight intensity={0.14} color="#CBD5E1" />
+      <hemisphereLight args={['#94A3B8', '#080C16', 0.30]} />
       <KeyDirectionalLight key={isMobile ? 'm' : 'd'} isMobile={isMobile} />
-      <directionalLight position={[-28, 18, 22]} intensity={0.62} color="#38BDF8" />
-      <directionalLight position={[-16, 28, -34]} intensity={1.18} color="#BAE6FD" />
+      <directionalLight position={[-28, 18, 22]} intensity={0.38} color="#38BDF8" />
+      <directionalLight position={[-16, 28, -34]} intensity={0.82} color="#93C5FD" />
       <ShadowMapController shadowKey={`${sceneRevision}|${isMobile ? 1 : 0}`} />
       <AdaptiveDprController isMobile={isMobile} />
       <FirstFrameNotifier onReady={onReady} />
@@ -780,9 +780,9 @@ function PlantSceneBase({
         updateShadows
       />
 
-      {/* Selective HDR Bloom terkontrol (threshold > 1.45, resolusi 0.5x; otomatis bypass di mobile <768px & Termal IR) */}
+      {/* Selective HDR Bloom ketat (threshold 1.75, strength 0.18, resolusi 0.5x; otomatis bypass di mobile <768px & Termal IR) */}
       {!thermalMode && !isMobile && (
-        <SelectiveBloomEffect strength={0.34} radius={0.38} threshold={1.45} />
+        <SelectiveBloomEffect strength={0.18} radius={0.32} threshold={1.75} />
       )}
 
       <OrbitControls

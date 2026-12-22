@@ -150,9 +150,9 @@ function ProfiledHousingPost({ s, besar, zSide, postTop, housingGeo, cutPlanes, 
         size={[shoeW, SHOE_H, shoeD]}
         position={[0, PLINTH_Y + SHOE_H / 2, 0]}
         color={C.slate800}
-        metalness={0.62}
-        roughness={0.44}
-        envMapIntensity={1.2}
+        metalness={0.54}
+        roughness={0.86}
+        envMapIntensity={0.50}
         roughnessMap={castTex.roughnessMap}
         bumpMap={castTex.bumpMap}
         bumpScale={0.01}
@@ -168,9 +168,9 @@ function ProfiledHousingPost({ s, besar, zSide, postTop, housingGeo, cutPlanes, 
       >
         <meshStandardMaterial
           color={C.housing}
-          metalness={0.64}
-          roughness={0.36}
-          envMapIntensity={1.28}
+          metalness={0.52}
+          roughness={0.84}
+          envMapIntensity={0.55}
           map={castTex.map}
           roughnessMap={castTex.roughnessMap}
           bumpMap={castTex.bumpMap}
@@ -280,9 +280,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
             size={[s.w * 0.88, 0.24, 2 * s.zOff + s.d + 0.04]}
             position={[0, postTop + 0.16, 0]}
             color={C.steelCast}
-            metalness={0.6}
-            roughness={0.38}
-            envMapIntensity={1.22}
+            metalness={0.52}
+            roughness={0.84}
+            envMapIntensity={0.55}
             map={castTex.map}
             roughnessMap={castTex.roughnessMap}
             bumpMap={castTex.bumpMap}
@@ -323,9 +323,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
                   height={0.34}
                   position={[0, postTop + 0.48, 0]}
                   color={C.steelCast}
-                  metalness={0.68}
-                  roughness={0.34}
-                  envMapIntensity={1.25}
+                  metalness={0.58}
+                  roughness={0.44}
+                  envMapIntensity={0.58}
                   clippingPlanes={pClip}
                   castShadow={false}
                 />
@@ -335,21 +335,22 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
                   height={0.075}
                   position={[0, postTop + 0.65, 0]}
                   color={C.orange}
-                  metalness={0.34}
-                  roughness={0.38}
+                  metalness={0.26}
+                  roughness={0.82}
+                  envMapIntensity={0.45}
                   roughnessMap={paintTex.roughnessMap}
                   clippingPlanes={pClip}
                   castShadow={false}
                 />
-                {/* Batang sekrup / piston krom mengilap */}
+                {/* Batang sekrup / piston baja poles terkendali */}
                 <Cyl
                   radius={s.w * 0.105}
                   height={0.28}
                   position={[0, postTop + 0.78, 0]}
                   color={C.steelBrushed}
-                  metalness={0.94}
-                  roughness={0.14}
-                  envMapIntensity={1.6}
+                  metalness={0.78}
+                  roughness={0.34}
+                  envMapIntensity={0.65}
                   clippingPlanes={pClip}
                   castShadow={false}
                 />
@@ -382,7 +383,7 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
                       position={[-0.03, 0, 0.004]}
                       color="#38BDF8"
                       emissive="#38BDF8"
-                      emissiveIntensity={2.3}
+                      emissiveIntensity={1.45}
                       toneMapped={false}
                       clippingPlanes={cutPlanes}
                       castShadow={false}
@@ -393,7 +394,7 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
                       position={[0.015, -0.06 + gaugeNorm * 0.12, 0.008]}
                       color={C.orange}
                       emissive="#FF7A24"
-                      emissiveIntensity={2.6}
+                      emissiveIntensity={1.65}
                       toneMapped={false}
                       clippingPlanes={cutPlanes}
                       castShadow={false}
@@ -430,9 +431,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
           size={[s.w * 0.64, 1.32, 0.66]}
           position={[0, PLINTH_Y + 0.14 + 0.66, 0]}
           color={C.housing}
-          metalness={0.6}
-          roughness={0.4}
-          envMapIntensity={1.22}
+          metalness={0.52}
+          roughness={0.84}
+          envMapIntensity={0.55}
           map={castTex.map}
           roughnessMap={castTex.roughnessMap}
           bumpMap={castTex.bumpMap}
@@ -467,9 +468,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
           size={[s.w * 0.96, 0.96, 0.82]}
           position={[0, motorPlinthTop + 0.48, 0]}
           color={C.steelCast}
-          metalness={0.58}
-          roughness={0.42}
-          envMapIntensity={1.2}
+          metalness={0.52}
+          roughness={0.86}
+          envMapIntensity={0.54}
           map={castTex.map}
           roughnessMap={castTex.roughnessMap}
           bumpMap={castTex.bumpMap}
@@ -480,9 +481,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
           size={[s.w * 0.84, 0.56, 0.72]}
           position={[0, motorPlinthTop + 1.24, 0]}
           color={C.slate700}
-          metalness={0.56}
-          roughness={0.42}
-          envMapIntensity={1.12}
+          metalness={0.50}
+          roughness={0.86}
+          envMapIntensity={0.50}
           roughnessMap={castTex.roughnessMap}
           castShadow={false}
         />
@@ -532,9 +533,9 @@ function Stand({ stand, housingGeo, cutaway, cutPlanes }) {
           axis="z"
           position={[0, motorCenterY, 0]}
           color={C.motor}
-          metalness={0.34}
-          roughness={0.46}
-          envMapIntensity={1.12}
+          metalness={0.28}
+          roughness={0.86}
+          envMapIntensity={0.48}
           roughnessMap={paintTex.roughnessMap}
           bumpMap={paintTex.bumpMap}
           bumpScale={0.008}
@@ -981,11 +982,10 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
         >
           <meshStandardMaterial
             color="#FFFFFF"
-            metalness={0.92}
-            roughness={0.2}
-            envMapIntensity={1.65}
+            metalness={0.74}
+            roughness={0.44}
+            envMapIntensity={0.62}
             map={rollBrushedTex.map}
-            roughnessMap={rollBrushedTex.roughnessMap}
             bumpMap={rollBrushedTex.bumpMap}
             bumpScale={0.009}
           />
@@ -998,11 +998,10 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
         >
           <meshStandardMaterial
             color={C.slate400}
-            metalness={0.88}
-            roughness={0.22}
-            envMapIntensity={1.55}
+            metalness={0.68}
+            roughness={0.48}
+            envMapIntensity={0.55}
             map={rollBrushedTex.map}
-            roughnessMap={rollBrushedTex.roughnessMap}
             bumpMap={rollBrushedTex.bumpMap}
             bumpScale={0.008}
           />
@@ -1023,11 +1022,10 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
         >
           <meshStandardMaterial
             color={C.steelBrushed}
-            metalness={0.92}
-            roughness={0.2}
-            envMapIntensity={1.58}
+            metalness={0.70}
+            roughness={0.46}
+            envMapIntensity={0.58}
             map={rollBrushedTex.map}
-            roughnessMap={rollBrushedTex.roughnessMap}
             bumpMap={rollBrushedTex.bumpMap}
             bumpScale={0.009}
           />
@@ -1100,9 +1098,9 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
               size={[0.62, 1.78, 0.38]}
               position={[0, PLINTH_Y + 0.16 + 0.89, 0]}
               color={C.steelCast}
-              metalness={0.58}
-              roughness={0.38}
-              envMapIntensity={1.15}
+              metalness={0.52}
+              roughness={0.82}
+              envMapIntensity={0.54}
               map={shearCastTex.map}
               roughnessMap={shearCastTex.roughnessMap}
               clippingPlanes={z > 0 ? cutPlanes : NO_CLIP}
@@ -1111,28 +1109,28 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
               size={[0.68, 0.24, 0.44]}
               position={[0, PLINTH_Y + 0.28, 0]}
               color={C.slate600}
-              metalness={0.6}
-              roughness={0.4}
+              metalness={0.54}
+              roughness={0.48}
               clippingPlanes={z > 0 ? cutPlanes : NO_CLIP}
               castShadow={false}
             />
           </group>
         ))}
         <group ref={shearTopDrumRef} position={[0, LINE_Y + 0.28, 0]} userData={{ noBatch: true }}>
-          <Cyl radius={0.18} height={1.25} axis="z" color={C.steelBrushed} metalness={0.92} roughness={0.2} envMapIntensity={1.5} castShadow={false} />
-          <Box size={[0.04, 0.07, 1.26]} position={[0, -0.17, 0]} color={C.orange} metalness={0.42} roughness={0.36} roughnessMap={shearPaintTex.roughnessMap} castShadow={false} />
+          <Cyl radius={0.18} height={1.25} axis="z" color={C.steelBrushed} metalness={0.72} roughness={0.44} envMapIntensity={0.58} castShadow={false} />
+          <Box size={[0.04, 0.07, 1.26]} position={[0, -0.17, 0]} color={C.orange} metalness={0.30} roughness={0.78} envMapIntensity={0.45} roughnessMap={shearPaintTex.roughnessMap} castShadow={false} />
         </group>
         <group ref={shearBotDrumRef} position={[0, LINE_Y - 0.28, 0]} userData={{ noBatch: true }}>
-          <Cyl radius={0.18} height={1.25} axis="z" color={C.steelBrushed} metalness={0.92} roughness={0.2} envMapIntensity={1.5} castShadow={false} />
-          <Box size={[0.04, 0.07, 1.26]} position={[0, 0.17, 0]} color={C.orange} metalness={0.42} roughness={0.36} roughnessMap={shearPaintTex.roughnessMap} castShadow={false} />
+          <Cyl radius={0.18} height={1.25} axis="z" color={C.steelBrushed} metalness={0.72} roughness={0.44} envMapIntensity={0.58} castShadow={false} />
+          <Box size={[0.04, 0.07, 1.26]} position={[0, 0.17, 0]} color={C.orange} metalness={0.30} roughness={0.78} envMapIntensity={0.45} roughnessMap={shearPaintTex.roughnessMap} castShadow={false} />
         </group>
         <Box
           size={[0.66, 0.28, 2.08]}
           position={[0, PLINTH_Y + 2.08, 0]}
           color={C.orange}
-          metalness={0.34}
-          roughness={0.38}
-          envMapIntensity={1.15}
+          metalness={0.26}
+          roughness={0.85}
+          envMapIntensity={0.45}
           roughnessMap={shearPaintTex.roughnessMap}
           clippingPlanes={cutPlanes}
         />
@@ -1140,9 +1138,9 @@ function RollingMill({ kecepatan = 12, cutaway = false }) {
           size={[0.56, 0.07, 1.94]}
           position={[0, PLINTH_Y + 2.255, 0]}
           color="#C2410C"
-          metalness={0.38}
-          roughness={0.34}
-          envMapIntensity={1.2}
+          metalness={0.28}
+          roughness={0.82}
+          envMapIntensity={0.45}
           roughnessMap={shearPaintTex.roughnessMap}
           clippingPlanes={cutPlanes}
           castShadow={false}

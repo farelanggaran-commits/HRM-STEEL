@@ -194,9 +194,9 @@ const CurvedMillPiping = memo(function CurvedMillPiping() {
         <mesh key={`cool-${idx}`} geometry={geo} castShadow={false} receiveShadow={false}>
           <meshStandardMaterial
             color={C.water}
-            metalness={0.42}
-            roughness={0.32}
-            envMapIntensity={1.32}
+            metalness={0.30}
+            roughness={0.78}
+            envMapIntensity={0.52}
             roughnessMap={paintTex.roughnessMap}
             bumpMap={paintTex.bumpMap}
             bumpScale={0.006}
@@ -209,9 +209,9 @@ const CurvedMillPiping = memo(function CurvedMillPiping() {
         <mesh key={`hyd-${idx}`} geometry={geo} castShadow={false} receiveShadow={false}>
           <meshStandardMaterial
             color="#D97706"
-            metalness={0.56}
-            roughness={0.34}
-            envMapIntensity={1.35}
+            metalness={0.40}
+            roughness={0.78}
+            envMapIntensity={0.52}
             roughnessMap={paintTex.roughnessMap}
             bumpMap={paintTex.bumpMap}
             bumpScale={0.006}
@@ -230,11 +230,10 @@ const CurvedMillPiping = memo(function CurvedMillPiping() {
         <cylinderGeometry args={[0.015, 0.015, 0.052, 6]} />
         <meshStandardMaterial
           color={C.steelBrushed}
-          metalness={0.9}
-          roughness={0.22}
-          envMapIntensity={1.58}
+          metalness={0.68}
+          roughness={0.48}
+          envMapIntensity={0.52}
           map={brushedTex.map}
-          roughnessMap={brushedTex.roughnessMap}
         />
       </Instanced>
 
@@ -451,8 +450,8 @@ const MillInspectionCatwalk = memo(function MillInspectionCatwalk() {
         <Box size={[0.78, 0.92, 0.34]} position={[0, 0.46, 0]} color={C.slate700} metalness={0.55} roughness={0.45} castShadow={false} />
         <Box size={[0.82, 0.12, 0.44]} position={[0, 0.96, -0.04]} rotation={[-0.28, 0, 0]} color={C.slate800} metalness={0.5} roughness={0.4} castShadow={false} />
         {/* Indikator layar HMI tipis (cyan & oranye terkendali tanpa halo silau putih-biru) */}
-        <Box size={[0.32, 0.02, 0.18]} position={[-0.16, 1.03, -0.06]} rotation={[-0.28, 0, 0]} color="#0B1220" emissive="#38BDF8" emissiveIntensity={1.05} castShadow={false} />
-        <Box size={[0.16, 0.02, 0.06]} position={[0.2, 1.02, -0.04]} rotation={[-0.28, 0, 0]} color="#F97316" emissive="#FF7A24" emissiveIntensity={1.35} castShadow={false} />
+        <Box size={[0.32, 0.02, 0.18]} position={[-0.16, 1.03, -0.06]} rotation={[-0.28, 0, 0]} color="#0B1220" emissive="#38BDF8" emissiveIntensity={0.75} castShadow={false} />
+        <Box size={[0.16, 0.02, 0.06]} position={[0.2, 1.02, -0.04]} rotation={[-0.28, 0, 0]} color="#F97316" emissive="#FF7A24" emissiveIntensity={0.95} castShadow={false} />
       </group>
     </group>
   );
@@ -680,11 +679,10 @@ const InterStandHardware = memo(function InterStandHardware({ kecepatan = 12, cu
         >
           <meshStandardMaterial
             color={C.steelBrushed}
-            metalness={0.9}
-            roughness={0.22}
-            envMapIntensity={1.58}
+            metalness={0.66}
+            roughness={0.52}
+            envMapIntensity={0.45}
             map={brushedTex.map}
-            roughnessMap={brushedTex.roughnessMap}
             bumpMap={brushedTex.bumpMap}
             bumpScale={0.008}
           />

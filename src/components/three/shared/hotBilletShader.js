@@ -75,10 +75,10 @@ const BILLET_FRAGMENT_SHADER = /* glsl */ `
     float t = clamp((tempC - 460.0) / (1250.0 - 460.0), 0.0, 1.0);
     vec3 coldSteel  = vec3(0.21, 0.25, 0.31);  // #36404F baja dingin
     vec3 darkCherry = vec3(0.46, 0.06, 0.01);  // ~580 °C
-    vec3 cherryRed  = vec3(0.88, 0.16, 0.02);  // ~820 °C
-    vec3 brightOrg  = vec3(1.00, 0.44, 0.05);  // ~1050 °C
-    vec3 hotYellow  = vec3(1.00, 0.62, 0.15);  // ~1170 °C (bara oranye terang tanpa klip putih)
-    vec3 whiteCore  = vec3(1.00, 0.74, 0.26);  // ~1230+ °C inti pijar oranye-emas hangat
+    vec3 cherryRed  = vec3(0.84, 0.14, 0.02);  // ~820 °C
+    vec3 brightOrg  = vec3(0.96, 0.38, 0.04);  // ~1050 °C
+    vec3 hotYellow  = vec3(0.98, 0.52, 0.10);  // ~1170 °C (bara oranye kaya, nyaman di mata)
+    vec3 whiteCore  = vec3(1.00, 0.64, 0.20);  // ~1230+ °C inti pijar oranye-emas hangat tanpa silau putih
 
     if (t <= 0.001) return coldSteel;
     if (t < 0.22) return mix(coldSteel, darkCherry, t / 0.22);
@@ -127,16 +127,16 @@ const BILLET_FRAGMENT_SHADER = /* glsl */ `
     vec3 scaleColor = vec3(0.14, 0.10, 0.10) * (0.42 + 0.55 * diff);
 
     // Campuran pijar inti (self-illuminated) dengan kerak oksida gelap & baja dingin
-    float emissiveGain = mix(1.0, (1.14 + hotFactor * 0.44) * uGlowBoost, hotFactor);
+    float emissiveGain = mix(1.0, (0.96 + hotFactor * 0.34) * uGlowBoost, hotFactor);
     vec3 incandescent = glowColor * emissiveGain;
 
     // Inti panas berpendar terang, tepi berkerak menampilkan oksida gelap yang menyerap pijar
     vec3 surface = mix(incandescent, scaleColor + glowColor * 0.24, scaleMask * (0.44 + 0.42 * hotFactor));
     vec3 finalColor = mix(coldBase, surface, smoothstep(0.0, 0.16, hotFactor));
 
-    // Tambahan pendar inti HDR oranye-emas terkendali (mempertahankan rona bara oranye tanpa klip putih polos)
+    // Tambahan pendar inti HDR oranye-emas halus (memicu Selective Bloom tipis tanpa klip putih polos)
     float hot2 = hotFactor * hotFactor;
-    finalColor += mix(vec3(1.0, 0.38, 0.05), vec3(1.0, 0.66, 0.18), coreLift * hotFactor) * hot2 * (1.0 - scaleMask * 0.92) * (0.15 + 0.16 * ndotv);
+    finalColor += mix(vec3(0.98, 0.34, 0.04), vec3(1.0, 0.56, 0.14), coreLift * hotFactor) * hot2 * (1.0 - scaleMask * 0.92) * (0.09 + 0.10 * ndotv);
 
     gl_FragColor = vec4(finalColor, 1.0);
   }

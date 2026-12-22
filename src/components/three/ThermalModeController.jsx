@@ -87,9 +87,9 @@ export default function ThermalModeController({ enabled = false, suhuFurnace = 1
       } else {
         ironbowColor(tempC, tmpColor);
         const opacity = orig.transparent ? orig.opacity : 1;
-        const hotBoost = tempC >= 1100 ? 0.86 : tempC >= 600 ? 0.72 : 0.56;
+        const hotBoost = tempC >= 1100 ? 0.68 : tempC >= 600 ? 0.56 : 0.44;
         m = new THREE.MeshLambertMaterial({
-          color: tmpColor.clone().multiplyScalar(0.42),
+          color: tmpColor.clone().multiplyScalar(0.36),
           emissive: tmpColor.clone().multiplyScalar(hotBoost),
           transparent: opacity < 1,
           opacity,
@@ -207,7 +207,7 @@ export default function ThermalModeController({ enabled = false, suhuFurnace = 1
         if (obj.isLight) {
           if (!lightOriginals.current.has(obj)) {
             lightOriginals.current.set(obj, obj.intensity);
-            obj.intensity = obj.intensity * 0.28;
+            obj.intensity = obj.intensity * 0.24;
           }
           return;
         }

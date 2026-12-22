@@ -149,14 +149,14 @@ function CoolingBars({ kecepatan, suhu = 1200, movingGrateRef }) {
   const coolingBarMat = useMemo(() => {
     const mat = new THREE.MeshStandardMaterial({
       color: '#FFFFFF',
-      emissive: '#FF7A24',
+      emissive: '#FF6A1A',
       emissiveMap: millScaleTex.emissiveMap,
-      emissiveIntensity: 2.35,
+      emissiveIntensity: 1.65,
       bumpMap: millScaleTex.bumpMap,
       bumpScale: 0.012,
       metalness: 0.44,
-      roughness: 0.48,
-      envMapIntensity: 1.05,
+      roughness: 0.52,
+      envMapIntensity: 0.55,
     });
     mat.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
@@ -459,9 +459,9 @@ const CoolingBedPipingAndNozzles = memo(function CoolingBedPipingAndNozzles() {
       <mesh geometry={quenchTube} castShadow={false}>
         <meshStandardMaterial
           color={C.water}
-          metalness={0.4}
-          roughness={0.32}
-          envMapIntensity={1.32}
+          metalness={0.30}
+          roughness={0.78}
+          envMapIntensity={0.52}
           roughnessMap={paintTex.roughnessMap}
           bumpMap={paintTex.bumpMap}
           bumpScale={0.006}
@@ -470,9 +470,9 @@ const CoolingBedPipingAndNozzles = memo(function CoolingBedPipingAndNozzles() {
       <mesh geometry={mainHeaderTube} castShadow={false}>
         <meshStandardMaterial
           color={C.waterLight}
-          metalness={0.42}
-          roughness={0.3}
-          envMapIntensity={1.36}
+          metalness={0.30}
+          roughness={0.78}
+          envMapIntensity={0.52}
           roughnessMap={paintTex.roughnessMap}
           bumpMap={paintTex.bumpMap}
           bumpScale={0.006}
@@ -481,9 +481,9 @@ const CoolingBedPipingAndNozzles = memo(function CoolingBedPipingAndNozzles() {
       <mesh geometry={sprayRailTube} castShadow={false}>
         <meshStandardMaterial
           color="#38BDF8"
-          metalness={0.45}
-          roughness={0.28}
-          envMapIntensity={1.4}
+          metalness={0.32}
+          roughness={0.76}
+          envMapIntensity={0.52}
           roughnessMap={paintTex.roughnessMap}
           bumpMap={paintTex.bumpMap}
           bumpScale={0.006}
@@ -491,14 +491,14 @@ const CoolingBedPipingAndNozzles = memo(function CoolingBedPipingAndNozzles() {
       </mesh>
       {branchTubes.map((geo, idx) => (
         <mesh key={`br-${idx}`} geometry={geo} castShadow={false}>
-          <meshStandardMaterial color="#38BDF8" metalness={0.42} roughness={0.3} envMapIntensity={1.35} roughnessMap={paintTex.roughnessMap} />
+          <meshStandardMaterial color="#38BDF8" metalness={0.30} roughness={0.78} envMapIntensity={0.52} roughnessMap={paintTex.roughnessMap} />
         </mesh>
       ))}
 
       {/* Konduit kabel kontrol melengkung dari kabinet ke rangka cooling bed */}
       {conduitTubes.map((geo, idx) => (
         <mesh key={`cd-${idx}`} geometry={geo} castShadow={false}>
-          <meshStandardMaterial color={C.slate500} metalness={0.72} roughness={0.36} envMapIntensity={1.3} roughnessMap={brushedTex.roughnessMap} />
+          <meshStandardMaterial color={C.slate500} metalness={0.56} roughness={0.56} envMapIntensity={0.45} />
         </mesh>
       ))}
 
@@ -511,11 +511,10 @@ const CoolingBedPipingAndNozzles = memo(function CoolingBedPipingAndNozzles() {
         <cylinderGeometry args={[0.014, 0.014, 0.048, 6]} />
         <meshStandardMaterial
           color={C.steelBrushed}
-          metalness={0.9}
-          roughness={0.22}
-          envMapIntensity={1.58}
+          metalness={0.68}
+          roughness={0.48}
+          envMapIntensity={0.52}
           map={brushedTex.map}
-          roughnessMap={brushedTex.roughnessMap}
         />
       </Instanced>
 
@@ -849,16 +848,16 @@ function CoolingBed({ kecepatan = 12, suhu = 1200 }) {
         <Box size={[0.535, 0.065, 0.835]} position={[0, 1.34, 0]} color={C.orange} metalness={0.28} roughness={0.46} castShadow={false} />
         {/* Layar HMI kaca gelap dengan grafik cyan/oranye redup */}
         <Box size={[0.035, 0.36, 0.44]} position={[0.282, 1.06, -0.02]} color="#0B0F19" metalness={0.3} roughness={0.25} castShadow={false} />
-        <Box size={[0.015, 0.08, 0.28]} position={[0.302, 1.12, -0.02]} color="#38BDF8" emissive="#38BDF8" emissiveIntensity={2.1} toneMapped={false} castShadow={false} />
-        <Box size={[0.015, 0.04, 0.22]} position={[0.302, 0.99, -0.05]} color="#F97316" emissive="#FF7A24" emissiveIntensity={2.4} toneMapped={false} castShadow={false} />
-        {/* 3 Indikator LED status mini (hijau, amber, cyan — pinpoint selective bloom) + tombol E-stop */}
-        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.2]} color="#10B981" emissive="#10B981" emissiveIntensity={2.6} toneMapped={false} castShadow={false} />
-        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.11]} color="#FBBF24" emissive="#F59E0B" emissiveIntensity={2.8} toneMapped={false} castShadow={false} />
-        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.02]} color="#38BDF8" emissive="#38BDF8" emissiveIntensity={3.0} toneMapped={false} castShadow={false} />
+        <Box size={[0.015, 0.08, 0.28]} position={[0.302, 1.12, -0.02]} color="#38BDF8" emissive="#38BDF8" emissiveIntensity={1.45} toneMapped={false} castShadow={false} />
+        <Box size={[0.015, 0.04, 0.22]} position={[0.302, 0.99, -0.05]} color="#F97316" emissive="#FF7A24" emissiveIntensity={1.55} toneMapped={false} castShadow={false} />
+        {/* 3 Indikator LED status mini (hijau, amber, cyan — pinpoint terkendali) + tombol E-stop */}
+        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.2]} color="#10B981" emissive="#10B981" emissiveIntensity={1.65} toneMapped={false} castShadow={false} />
+        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.11]} color="#FBBF24" emissive="#F59E0B" emissiveIntensity={1.75} toneMapped={false} castShadow={false} />
+        <Cyl radius={0.018} height={0.028} axis="x" position={[0.295, 0.78, -0.02]} color="#38BDF8" emissive="#38BDF8" emissiveIntensity={1.85} toneMapped={false} castShadow={false} />
         <Cyl radius={0.034} height={0.042} axis="x" position={[0.298, 0.76, 0.14]} color="#EF4444" metalness={0.22} roughness={0.45} castShadow={false} />
         {/* Tiang beacon status atas */}
         <Cyl radius={0.022} height={0.26} position={[0, 1.68, -0.25]} color={C.slate600} castShadow={false} />
-        <Cyl radius={0.042} height={0.085} position={[0, 1.84, -0.25]} color="#FBBF24" emissive="#F59E0B" emissiveIntensity={2.8} toneMapped={false} castShadow={false} />
+        <Cyl radius={0.042} height={0.085} position={[0, 1.84, -0.25]} color="#FBBF24" emissive="#F59E0B" emissiveIntensity={1.85} toneMapped={false} castShadow={false} />
       </group>
 
       {/* Catwalk Servis Tipis & Railing Pengaman Tepi Cooling Bed (gunmetal gelap, oranye-amber redup hanya di top handrail) */}
