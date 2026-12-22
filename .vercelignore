@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-standalone
+produk-ai
+produk-ai.zip
+*.log

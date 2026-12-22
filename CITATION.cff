@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Jika Anda menggunakan atau merujuk perangkat lunak ini, silakan sitasi menggunakan metadata berikut."
+title: "HRM-STEEL 3D Digital Twin"
+type: software
+authors:
+  - family-names: "Anggara"
+    given-names: "Farel"
+    affiliation: "Universitas Muhammadiyah Yogyakarta"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+url: "https://mkwu.vercel.app"
+repository-code: "https://github.com/farelanggaran-commits/HRM-STEEL"
+abstract: "Aplikasi web 3D Digital Twin pabrik Hot Rolling Mill baja (AISI 1045, kapasitas desain 300.000 ton/tahun) dengan simulasi neraca massa dan energi real-time, PFD 2D interaktif, mode cutaway, dan visualisasi termografi inframerah (FLIR Ironbow) berbasis React Three Fiber dan arsitektur offline-first."
+keywords:
+  - digital-twin
+  - hot-rolling-mill
+  - threejs
+  - react-three-fiber
+  - mechanical-engineering
+  - aisi-1045
+  - heat-transfer

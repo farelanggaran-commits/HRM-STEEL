@@ -1,0 +1,29 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-standalone/
+.vercel/
+
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.local
+.DS_Store
+Thumbs.db
+
+# Generated Bundles, Academic Reports & Private Artifacts
+produk-ai/
+produk-ai.zip
+*.docx
+*.pdf

@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+
+/* Design System HRM-STEEL — Industrial Dark Mode Studio + Floating HUD (knowledge/01-design-system.md) */
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #0b0f19;
+  --color-panel: #111827;
+  --color-subtle: #1e293b;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-ink: #f1f5f9;
+  --color-ink-secondary: #94a3b8;
+  --color-ink-muted: #64748b;
+
+  --color-hot: #f97316;
+  --color-hot-bright: #ff5a1f;
+  --color-hot-soft: rgba(249, 115, 22, 0.14);
+  --color-warn: #f59e0b;
+  --color-err: #ef4444;
+  --color-util: #38bdf8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  /* Panel standar Dark Industrial Glassmorphism — border tipis rgba(255,255,255,0.08) */
+  .cad-panel,
+  .card {
+    background-color: rgba(17, 24, 39, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    color: #f1f5f9;
+  }
+
+  /* Panel Floating HUD melayang di atas viewport 3D */
+  .cad-floating {
+    background-color: rgba(17, 24, 39, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: #f1f5f9;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  /* Label 3D Dark HUD — radius 4px */
+  .zone-label {
+    white-space: nowrap;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: #f1f5f9;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    padding: 2px 7px 2px 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zone-label b {
+    font-family: var(--font-mono);
+    background: #f97316;
+    color: #ffffff;
+    border-radius: 3px;
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .stand-label {
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(249, 115, 22, 0.5);
+    border-radius: 4px;
+    padding: 1px 5px;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/* ---------- Slider Rekayasa Tipis (#F97316 di atas track gelap) ---------- */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #f97316 0%,
+    #f97316 var(--fill, 50%),
+    rgba(148, 163, 184, 0.24) var(--fill, 50%),
+    rgba(148, 163, 184, 0.24) 100%
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #0b0f19;
+  border: 2px solid #f97316;
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.45);
+  transition: transform 0.12s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #0b0f19;
+  border: 2px solid #f97316;
+}
+
+.scrub-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.scrub-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+}
+.scrub-input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  opacity: 0;
+}
+
+/* ---------- PFD Dark Blueprint & Flow Animation ---------- */
+.pfd-blueprint {
+  background-color: #0d1322;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes pfd-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pfd-flow-line {
+  stroke-dasharray: 8 4;
+  animation: pfd-dash-flow 1.1s linear infinite;
+}
+
+.pfd-flow-line-slow {
+  stroke-dasharray: 6 5;
+  animation: pfd-dash-flow 1.8s linear infinite;
+}
+
+/* ---------- Utilitas Khusus Mobile (< 768px) — nol dampak di desktop ---------- */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-safe-bottom {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ---------- Print Styles untuk Laporan Akhir (tetap putih bersih saat dicetak) ---------- */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light !important;
+  }
+  .cad-panel,
+  .card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+  .eyebrow {
+    color: #4b5563 !important;
+  }
+}
