@@ -1,7 +1,6 @@
 # HRM-STEEL — 3D Digital Twin Hot Rolling Mill
 
-<!-- TODO Zenodo DOI Badge: Tempel badge DOI Zenodo di baris bawah ini setelah rilis v1.0.0 terbit di Zenodo -->
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25524534.svg)](https://doi.org/10.5281/zenodo.25524534)
 
 Aplikasi web **3D Digital Twin** interaktif untuk pabrik **Hot Rolling Mill** baja karbon (**AISI 1045**, kapasitas desain **300.000 ton/tahun**; 288.000 ton/tahun pada basis umpan default 40 ton/jam, *yield* 96%, 7.500 jam operasi/tahun).
 
@@ -70,7 +69,6 @@ npm run build:offline
 
 ## Cara Sitasi / Citation
 
-<!-- TODO Zenodo DOI: Setelah rilis v1.0.0 terindeks Zenodo, ganti placeholder DOI di bawah ini dengan DOI asli -->
 Metadata sitasi resmi tersedia pada berkas [`CITATION.cff`](CITATION.cff) (kompatibel dengan GitHub *Cite this repository*, Zenodo, dan ORCID):
 
 ```bibtex
@@ -81,9 +79,9 @@ Metadata sitasi resmi tersedia pada berkas [`CITATION.cff`](CITATION.cff) (kompa
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  % doi        = {10.5281/zenodo.XXXXXXX},
-  url          = {https://mkwu.vercel.app},
-  note         = {S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta. Source: https://github.com/farelanggaran-commits/HRM-STEEL}
+  doi          = {10.5281/zenodo.25524534},
+  url          = {https://doi.org/10.5281/zenodo.25524534},
+  note         = {Live demo: https://mkwu.vercel.app · S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta. Source: https://github.com/farelanggaran-commits/HRM-STEEL}
 }
 ```
 

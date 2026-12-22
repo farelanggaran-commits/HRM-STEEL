@@ -8,6 +8,7 @@ authors:
     affiliation: "Universitas Muhammadiyah Yogyakarta"
     orcid: "https://orcid.org/0009-0003-6352-7950"
 version: "1.0.0"
+doi: "10.5281/zenodo.25524534"
 date-released: "2026-12-22"
 license: MIT
 url: "https://mkwu.vercel.app"
