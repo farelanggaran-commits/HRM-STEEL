@@ -6,7 +6,7 @@ Aplikasi web **3D Digital Twin** interaktif untuk pabrik **Hot Rolling Mill** ba
 
 - **Pembuat:** Farel Anggara (S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta)
 - **ORCID:** https://orcid.org/0009-0003-6352-7950
-- **Live Demo:** https://mkwu.vercel.app
+- **Live Demo:** https://tugas-ai-mkwu.vercel.app
 - **Profil GitHub:** https://github.com/farelanggaran-commits
 - **Repositori:** https://github.com/farelanggaran-commits/HRM-STEEL
 
@@ -81,7 +81,7 @@ Metadata sitasi resmi tersedia pada berkas [`CITATION.cff`](CITATION.cff) (kompa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25524534},
   url          = {https://doi.org/10.5281/zenodo.25524534},
-  note         = {Live demo: https://mkwu.vercel.app · S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta. Source: https://github.com/farelanggaran-commits/HRM-STEEL}
+  note         = {Live demo: https://tugas-ai-mkwu.vercel.app · S1 Teknik Mesin, Universitas Muhammadiyah Yogyakarta. Source: https://github.com/farelanggaran-commits/HRM-STEEL}
 }
 ```
 

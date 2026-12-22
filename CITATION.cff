@@ -11,7 +11,7 @@ version: "1.0.0"
 doi: "10.5281/zenodo.25524534"
 date-released: "2026-12-22"
 license: MIT
-url: "https://mkwu.vercel.app"
+url: "https://tugas-ai-mkwu.vercel.app"
 repository-code: "https://github.com/farelanggaran-commits/HRM-STEEL"
 abstract: "Aplikasi web 3D Digital Twin pabrik Hot Rolling Mill baja (AISI 1045, kapasitas desain 300.000 ton/tahun) dengan simulasi neraca massa dan energi real-time, PFD 2D interaktif, mode cutaway, dan visualisasi termografi inframerah (FLIR Ironbow) berbasis React Three Fiber dan arsitektur offline-first."
 keywords:

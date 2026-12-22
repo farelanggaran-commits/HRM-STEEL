@@ -24,7 +24,7 @@ const IDENTITAS_PEMBUAT = {
   semester: 'Tugas Individu Digital Twin',
   githubProfileUrl: 'https://github.com/farelanggaran-commits',
   githubRepoUrl: 'https://github.com/farelanggaran-commits/HRM-STEEL',
-  liveDemoUrl: 'https://mkwu.vercel.app',
+  liveDemoUrl: 'https://tugas-ai-mkwu.vercel.app',
 };
 
 const TUJUAN_MANFAAT = [

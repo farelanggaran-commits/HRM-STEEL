@@ -66,27 +66,27 @@ const jsonLd = JSON.stringify({
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://mkwu.vercel.app/#author',
+      '@id': 'https://tugas-ai-mkwu.vercel.app/#author',
       name: 'Farel Anggara',
       affiliation: {
         '@type': 'Organization',
         name: 'Universitas Muhammadiyah Yogyakarta',
       },
-      url: 'https://mkwu.vercel.app/',
+      url: 'https://tugas-ai-mkwu.vercel.app/',
       sameAs: ['https://github.com/farelanggaran-commits'],
     },
     {
       '@type': 'SoftwareApplication',
-      '@id': 'https://mkwu.vercel.app/#software',
+      '@id': 'https://tugas-ai-mkwu.vercel.app/#software',
       name: 'HRM-STEEL 3D Digital Twin',
       description:
         'Aplikasi web 3D Digital Twin pabrik Hot Rolling Mill baja (300.000 ton/tahun) dengan simulasi neraca massa, energi, PFD interaktif, mode cutaway, dan visualisasi termal inframerah.',
       author: {
-        '@id': 'https://mkwu.vercel.app/#author',
+        '@id': 'https://tugas-ai-mkwu.vercel.app/#author',
       },
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Web Browser',
-      url: 'https://mkwu.vercel.app/',
+      url: 'https://tugas-ai-mkwu.vercel.app/',
       codeRepository: 'https://github.com/farelanggaran-commits/HRM-STEEL',
       license: 'https://opensource.org/licenses/MIT',
     },
@@ -103,13 +103,13 @@ const html = `<!doctype html>
     <meta name="author" content="Farel Anggara" />
     <meta name="description" content="${seoDescription}" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://mkwu.vercel.app/" />
+    <link rel="canonical" href="https://tugas-ai-mkwu.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="HRM-STEEL Digital Twin" />
     <meta property="og:title" content="${seoTitle}" />
     <meta property="og:description" content="${seoDescription}" />
-    <meta property="og:url" content="https://mkwu.vercel.app/" />
+    <meta property="og:url" content="https://tugas-ai-mkwu.vercel.app/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${seoTitle}" />
     <meta name="twitter:description" content="${seoDescription}" />

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mkwu.vercel.app/sitemap.xml
+Sitemap: https://tugas-ai-mkwu.vercel.app/sitemap.xml
